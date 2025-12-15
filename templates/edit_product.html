@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Редагувати товар</h2>
+<form method="POST" enctype="multipart/form-data" style="max-width:400px;">
+    <label>Назва:<br> <input name="name" value="{{ product.name }}"></label><br><br>
+    <label>Ціна:<br> <input name="price" value="{{ product.price }}"></label><br><br>
+    <label>Кількість:<br> <input name="quantity" value="{{ product.quantity }}"></label><br><br>
+    <label>Фото:<br> <input type="file" name="photo"></label><br>
+    {% if product.image_path %}
+        <img src="{{ url_for('static', filename=product.image_path[7:]) }}" alt="Фото товару" style="max-width:120px;border:1px solid #ccc;"><br>
+        <a href="{{ url_for('delete_product_photo', product_id=product.id) }}"
+           onclick="return confirm('Видалити фото?');">
+            <button type="button" style="color:#d94443;">Видалити фото</button>
+        </a>
+    {% else %}
+        <br>
+        <img src="{{ url_for('static', filename='no_photo.png') }}" style="max-width:120px;opacity:0.5;">
+    {% endif %}
+    <br><br>
+    <button type="submit">Зберегти</button>
+    <a href="{{ url_for('products') }}">⬅ Назад</a>
+</form>
+{% endblock %}

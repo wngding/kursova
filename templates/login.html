@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-center-wrapper">
+    <div class="auth-card">
+        <h2 class="auth-title">Вхід до системи</h2>
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="username" class="auth-label">Логін:</label>
+                <input type="text" id="username" name="username" class="auth-input" placeholder="Логін" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password" class="auth-label">Пароль:</label>
+                <input type="password" id="password" name="password" class="auth-input" placeholder="Пароль" required>
+            </div>
+            <button type="submit" class="btn btn--primary auth-btn">Увійти</button>
+        </form>
+        <div class="auth-register">
+            <span>Ще не маєте акаунту?</span>
+            <a href="{{ url_for('register') }}" class="auth-link">Зареєструйтесь!</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Профіль користувача{% endblock %}
+{% block content %}
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <h2 class="profile-title">Профіль користувача</h2>
+        <div class="profile-block">
+            <span class="profile-label">Логін:</span>
+            <span>{{ current_user.username }}</span>
+        </div>
+        <form method="POST" class="profile-form">
+            <label class="profile-label" for="email">Email:</label>
+            <input name="email" id="email" value="{{ current_user.email }}" class="form-control profile-input" autocomplete="off">
+            <button type="submit" class="btn btn--lightblue">Змінити email</button>
+        </form>
+        <div class="profile-block">
+            <span class="profile-label">Роль:</span>
+            <span>{{ current_user.role }}</span>
+        </div>
+        <form method="POST" class="profile-form password-form">
+            <h3 class="profile-subtitle">Змінити пароль</h3>
+            <div class="form-group">
+                <label class="form-label" for="current_password">Поточний пароль:</label>
+                <input name="current_password" id="current_password" type="password" required class="form-control profile-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="new_password">Новий пароль:</label>
+                <input name="new_password" id="new_password" type="password" required class="form-control profile-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="confirm_password">Повторіть новий пароль:</label>
+                <input name="confirm_password" id="confirm_password" type="password" required class="form-control profile-input">
+            </div>
+            <div class="profile-actions">
+                <button type="submit" class="btn btn--primary profile-btn">Змінити пароль</button>
+                <a href="{{ url_for('logout') }}" class="btn btn--danger profile-btn">Вийти з аккаунту</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

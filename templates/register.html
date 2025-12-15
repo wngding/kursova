@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-center-wrapper">
+    <div class="auth-card">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes flashes--centered">
+                {% for category, message in messages %}
+                    <li class="flash-{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <h2 class="auth-title">Реєстрація</h2>
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="username" class="auth-label">Логін:</label>
+                <input type="text" id="username" name="username" class="auth-input" placeholder="Логін" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="auth-label">Email:</label>
+                <input type="email" id="email" name="email" class="auth-input" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <label for="password" class="auth-label">Пароль:</label>
+                <input type="password" id="password" name="password" class="auth-input" placeholder="Пароль" required>
+            </div>
+            <button type="submit" class="btn btn--primary auth-btn">Зареєструватись</button>
+        </form>
+        <div class="auth-register">
+            <span>Уже зареєстровані?</span>
+            <a href="{{ url_for('login') }}" class="auth-link">Увійти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Додати замовлення{% endblock %}
+{% block content %}
+<h2>Додати нове замовлення</h2>
+<form method="POST">
+    <label>Клієнт:
+        <select name="client_id" required>
+            <option disabled selected>Оберіть клієнта</option>
+            {% for c in clients %}
+            <option value="{{c.id}}">{{c.name}}</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    <label>Товар:
+        <select name="product_id" required>
+            <option disabled selected>Оберіть товар</option>
+            {% for p in products %}
+            <option value="{{p.id}}">{{p.name}} (Залишок: {{p.quantity}})</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    <label>Кількість: <input name="quantity" type="number" min="1" required></label><br>
+    <label>Статус:
+        <select name="status">
+            <option value="Новий">Новий</option>
+            <option value="Виконано">Виконано</option>
+            <option value="Скасовано">Скасовано</option>
+        </select>
+    </label><br>
+    <button type="submit">Додати замовлення</button>
+</form>
+<a href="{{ url_for('orders') }}">До замовлень</a>
+{% endblock %}

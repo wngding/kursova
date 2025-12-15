@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title centered">Користувачі</h2>
+<div class="users-table-bg">
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Логін</th>
+        <th>E-mail</th>
+        <th>Роль</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <span class="role-label role-label--{{ 'admin' if user.role == 'admin' else 'user' }}">{{ user.role }}</span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

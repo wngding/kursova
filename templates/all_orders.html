@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Всі замовлення{% endblock %}
+{% block content %}
+<h2 class="page-title centered">Всі замовлення</h2>
+<div class="orders-cards-bg">
+  {% if orders %}
+    <div class="orders-cards-list">
+      {% for order in orders %}
+        <div class="order-card order-card--admin">
+          <div class="order-card-main">
+            <div class="order-product-img">
+              <img src="{{ url_for('static', filename=order.product.image_path[7:]) if order.product.image_path else url_for('static', filename='no_photo.png') }}"
+                   alt="Фото товару">
+            </div>
+            <div class="order-card-info">
+              <div class="order-product-title"><b>{{ order.product.name }}</b></div>
+              <div class="order-product-sku">SKU: {{ order.product.sku }}</div>
+              {% if order.product.description %}
+                <div class="order-product-desc">{{ order.product.description }}</div>
+              {% endif %}
+              <div class="order-product-price">Ціна за 1 од.: <span>{{ order.product.price }} грн</span></div>
+              <div class="order-product-qty">Кількість: <span>{{ order.quantity }}</span></div>
+              <div class="order-final-price">
+                {% if order.discount or order.product.discount %}
+                    Знижка: 
+                    <span>
+                    {{ order.discount if order.discount is not none else order.product.discount }}%
+                    </span>
+                    <br>
+                    Фінальна ціна:
+                    <span>
+                    {{ (order.product.price * order.quantity * (1 - ((order.discount if order.discount is not none else order.product.discount)/100)))|round(2) }} грн
+                    </span>
+                {% else %}
+                    Фінальна ціна: <span>{{ (order.product.price * order.quantity)|round(2) }} грн</span>
+                {% endif %}
+                </div>
+            </div>
+          </div>
+          <div class="order-card-bottom order-card-bottom--admin">
+            <div class="order-user">
+              <b>Користувач:</b> {{ order.user.username }} ({{ order.user.email }})
+            </div>
+            <div class="order-status-block">
+              <span class="order-status">Статус замовлення: <span class="order-status__state">{{ order.status }}</span></span>
+              <span class="order-date">
+                {{ order.created_at.strftime('%d.%m.%Y %H:%M') if order.created_at else '' }}
+              </span>
+            </div>
+            <div class="order-edit-block">
+              <a href="{{ url_for('edit_order', order_id=order.id) }}"
+                 class="btn btn--primary btn--edit-order">Редагувати</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="info-empty">Замовлень поки що немає.</div>
+  {% endif %}
+</div>
+{% endblock %}

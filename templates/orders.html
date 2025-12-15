@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Мої замовлення{% endblock %}
+{% block content %}
+<h2 class="page-title centered">Мої замовлення</h2>
+<div class="orders-cards-bg">
+  {% if orders %}
+    <div class="orders-cards-list">
+      {% for order in orders %}
+        <div class="order-card">
+          <div class="order-card-main">
+            <div class="order-product-img">
+              <img src="{{ url_for('static', filename=order.product.image_path[7:]) if order.product.image_path else url_for('static', filename='no_photo.png') }}"
+                   alt="Фото товару">
+            </div>
+            <div class="order-card-info">
+              <div class="order-product-title"><b>{{ order.product.name }}</b></div>
+              <div class="order-product-sku">SKU: {{ order.product.sku }}</div>
+              {% if order.product.description %}
+                <div class="order-product-desc">{{ order.product.description }}</div>
+              {% endif %}
+              <div class="order-product-price">Ціна: <span>{{ order.product.price }} грн</span></div>
+              <div class="order-product-qty">Кількість: <span>{{ order.quantity }}</span></div>
+              <div class="order-final-price">
+                Фінальна ціна: <span>{{ (order.product.price * order.quantity)|round(2) }} грн</span>
+              </div>
+            </div>
+          </div>
+          <div class="order-card-bottom">
+            <span class="order-status">Статус: <span class="order-status__state">{{ order.status }}</span></span>
+            <div class="order-actions">
+              {% if order.status == 'В обробці' %}
+                <form method="POST" action="{{ url_for('cancel_order', order_id=order.id) }}" style="display:inline;">
+                  <button type="submit" class="btn btn--danger btn--order">Скасувати</button>
+                </form>
+              {% endif %}
+              {% if order.status == 'Доставлено' %}
+                <form method="POST" action="{{ url_for('confirm_delivery', order_id=order.id) }}" style="display:inline;">
+                  <button type="submit" class="btn btn--success btn--order">Підтвердити доставку</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="info-empty">Замовлень поки що немає.</div>
+  {% endif %}
+</div>
+{% endblock %}

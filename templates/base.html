@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Оптова база{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('products') }}" class="navbar__logo">wholesalePanel</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('products') }}" class="navbar__link">Товари</a>
+            <a href="{{ url_for('my_orders') }}" class="navbar__link">Мої замовлення</a>
+            {% if current_user.is_admin %}
+            <a href="{{ url_for('all_orders') }}" class="navbar__link">Всі замовлення</a>
+            <a href="{{ url_for('users') }}" class="navbar__link">Користувачі</a>
+            <a href="{{ url_for('add_product') }}" class="navbar__link">Додати товар</a>
+            {% endif %}
+            <div class="navbar__right">
+                <a href="{{ url_for('profile') }}" class="navbar__link">Профіль</a>
+            </div>
+        {% endif %}
+    </nav>
+    <div class="main">
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul class="flashes">
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

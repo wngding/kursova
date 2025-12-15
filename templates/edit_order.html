@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title centered">Редагувати замовлення №{{ order.id }}</h2>
+<div class="edit-order-wrapper">
+  <div class="edit-order-card">
+    <form method="POST" class="edit-order-form">
+      <div class="edit-order-row">
+        <span class="edit-order-label">Користувач:</span>
+        <span class="edit-order-value"><b>{{ order.user.username }}</b></span>
+      </div>
+      <div class="edit-order-row">
+        <label class="edit-order-label" for="product_id">Товар:</label>
+        <select class="edit-order-input" id="product_id" name="product_id">
+          {% for product in products %}
+            <option value="{{ product.id }}" {% if product.id == order.product.id %}selected{% endif %}>{{ product.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="edit-order-row">
+        <label class="edit-order-label" for="quantity">Кількість:</label>
+        <input type="number" class="edit-order-input" id="quantity" name="quantity" min="1" value="{{ order.quantity }}">
+      </div>
+      <div class="edit-order-row">
+        <span class="edit-order-label">Сума:</span>
+        <span class="edit-order-value">{{ order.final_price }} грн</span>
+      </div>
+        <div class="edit-order-row">
+        <label class="edit-order-label" for="status">Статус:</label>
+        <select class="edit-order-input" id="status" name="status">
+            <option value="В обробці" {% if order.status == "В обробці" %} selected {% endif %}>В обробці</option>
+            <option value="Доставлено" {% if order.status == "Доставлено" %} selected {% endif %}>Доставлено</option>
+            <option value="Скасовано" {% if order.status == "Скасовано" %} selected {% endif %}>Скасовано</option>
+        </select>
+        </div>
+      <div class="edit-order-row">
+        <label class="edit-order-label" for="contact">Контакти:</label>
+        <input type="text" class="edit-order-input" name="contact" id="contact" value="{{ order.contact }}">
+      </div>
+      <div class="edit-order-actions">
+        <button type="submit" class="btn btn--primary">Зберегти зміни</button>
+        <a href="{{ url_for('all_orders') }}" class="btn btn--default">Повернутись до всіх замовлень</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

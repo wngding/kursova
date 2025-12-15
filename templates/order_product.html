@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Оформлення замовлення{% endblock %}
+{% block content %}
+<h2 class="page-title centered">Оформлення замовлення</h2>
+<div class="order-wrapper">
+    <div class="order-col">
+        <div class="product-card product-card--order">
+        <b>{{ product.name }}</b><br>
+        <span class="sku">Артикул: {{ product.sku }}</span><br>
+        <span>Ціна: <b>{{ product.price }}</b> грн</span><br>
+        <span>Залишок: <b>{{ product.quantity }}</b></span><br>
+        <span>{{ product.description }}</span>
+            </div>
+    </div>
+    <div class="order-col">
+        <form method="POST" class="order-form">
+            <div class="form-group">
+                <label for="quantity" class="form-label">Кількість:</label>
+                <input type="number" id="quantity" name="quantity" min="1" max="{{ product.quantity }}" required class="form-control order-qty">
+            </div>
+            <div class="form-group">
+                <label for="contact_info" class="form-label">Контактна інформація (email, тел.):</label>
+                <input id="contact_info" name="contact_info" value="{{ current_user.email or '' }}" required class="form-control">
+            </div>
+            <div class="order-form__actions">
+                <button type="submit" class="btn btn--primary">Замовити</button>
+                <a href="{{ url_for('products') }}" class="btn btn--default">Назад до товарів</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

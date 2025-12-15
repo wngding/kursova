@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title centered">Каталог товарів</h2>
+<div class="orders-cards-bg">
+    <div class="orders-cards-list">
+        {% for product in products %}
+        <div class="order-card product-card">
+            <div class="order-card-main">
+                <div class="order-product-img">
+                    <img src="{{ url_for('static', filename=product.image_path[7:]) if product.image_path else url_for('static', filename='no_photo.png') }}"
+                         alt="Фото товару" class="product__img">
+                </div>
+                <div class="order-card-info">
+                    <div class="order-product-title"><b>{{ product.name }}</b></div>
+                    <div class="order-product-sku">SKU: {{ product.sku }}</div>
+                    {% if product.description %}
+                        <div class="order-product-desc">{{ product.description }}</div>
+                    {% endif %}
+                    <div class="order-product-price">Ціна: <span>{{ product.price }} грн</span></div>
+                    <div class="order-product-qty">Залишок: <span>{{ product.quantity }}</span></div>
+                </div>
+            </div>
+            <div class="order-card-bottom product-buttons-bottom">
+                <a href="{{ url_for('order_product', product_id=product.id) }}" class="btn btn--success btn--order-action">Замовити</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
