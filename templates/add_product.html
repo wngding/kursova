@@ -1,42 +1,66 @@
 {% extends 'base.html' %}
+{% block title %}Додати товар{% endblock %}
+
 {% block content %}
-<div style="max-width:500px;margin:40px auto 0 auto; background:#fff; border-radius:16px; box-shadow:0 2px 10px #e3eaff; padding:36px 32px 28px 32px;">
-    <h2 style="color:#2576dc; font-weight:700; margin-bottom:28px; text-align:center; letter-spacing:1px;">Додати товар</h2>
-    <form method="POST" enctype="multipart/form-data" style="margin-bottom:0;">
-        <div style="margin-bottom:18px;">
-            <label style="font-weight:600;">Назва:
-                <input name="name" required style="margin-top:7px;padding:7px 12px; border-radius:7px; border:1px solid #d5e7fd; width:100%;">
-            </label>
-        </div>
-        <div style="margin-bottom:18px;">
-            <label style="font-weight:600;">SKU:
-                <input name="sku" required style="margin-top:7px;padding:7px 12px; border-radius:7px; border:1px solid #d5e7fd; width:100%;">
-            </label>
-        </div>
-        <div style="margin-bottom:18px;">
-            <label style="font-weight:600;">Ціна:
-                <input name="price" type="number" step="0.01" required style="margin-top:7px;padding:7px 12px; border-radius:7px; border:1px solid #d5e7fd; width:100%;">
-            </label>
-        </div>
-        <div style="margin-bottom:18px;">
-            <label style="font-weight:600;">Кількість:
-                <input name="quantity" type="number" required style="margin-top:7px;padding:7px 12px; border-radius:7px; border:1px solid #d5e7fd; width:100%;">
-            </label>
-        </div>
-        <div style="margin-bottom:18px;">
-            <label style="font-weight:600;">Опис:
-                <textarea name="description" rows="3" style="margin-top:7px;width:100%;padding:7px 12px; border-radius:7px; border:1px solid #d5e7fd; resize:vertical;"></textarea>
-            </label>
-        </div>
-        <div style="margin-bottom:18px;">
-            <label style="font-weight:600;">Фото:
-                <input type="file" name="photo" style="display:block; margin-top:7px;">
-            </label>
-            <img src="{{ url_for('static', filename='no_photo.png') }}" style="max-width:100px; opacity:0.5; margin-top:12px; border-radius:10px;">
-        </div>
-        <div style="text-align:center;">
-            <button type="submit" style="padding:10px 38px; background:#2576dc; border:none; border-radius:7px; color:white; font-weight:600; font-size:15px; margin-right:12px;">Додати</button>
-        </div>
-    </form>
+<div class="page-container">
+    <h1 class="page-title centered">Додати товар</h1>
+
+    <div class="form-card">
+        <form method="post" enctype="multipart/form-data">
+            <div class="form-row">
+                <label for="name">Назва:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-row">
+                <label for="sku">SKU:</label>
+                <input type="text" id="sku" name="sku" required>
+            </div>
+
+            <div class="form-row">
+                <label for="price">Ціна:</label>
+                <input type="number" id="price" name="price" step="0.01" min="0" required>
+            </div>
+
+            <div class="form-row">
+                <label for="quantity">Кількість:</label>
+                <input type="number" id="quantity" name="quantity" min="0" required>
+            </div>
+
+            <div class="form-row">
+                <label for="description">Опис:</label>
+                <textarea id="description" name="description" rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+                <label for="supplier_id">Постачальник</label>
+                <select id="supplier_id" name="supplier_id">
+                    <option value="">-- не вказано --</option>
+                    {% for s in suppliers %}
+                        <option value="{{ s.id }}">{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="warehouse_id">Склад</label>
+                <select id="warehouse_id" name="warehouse_id">
+                    <option value="">-- не вказано --</option>
+                    {% for w in warehouses %}
+                        <option value="{{ w.id }}">{{ w.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="photo">Фото:</label>
+                <input type="file" id="photo" name="photo" accept="image/*">
+            </div>
+
+            <div class="form-actions centered">
+                <button type="submit" class="btn btn-primary">Додати</button>
+            </div>
+        </form>
+    </div>
 </div>
 {% endblock %}

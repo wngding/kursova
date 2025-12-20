@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-container">
+    <h1 class="page-title">Редагувати склад №{{ warehouse.id }}</h1>
+
+    <div class="form-card">
+        <form method="post">
+            <div class="form-row">
+                <label for="name">Назва *</label>
+                <input type="text" id="name" name="name" value="{{ warehouse.name }}" required>
+            </div>
+
+            <div class="form-row">
+                <label for="address">Адреса</label>
+                <input type="text" id="address" name="address" value="{{ warehouse.address }}">
+            </div>
+
+            <div class="form-row">
+                <label for="manager">Відповідальний</label>
+                <input type="text" id="manager" name="manager" value="{{ warehouse.manager }}">
+            </div>
+
+            <div class="form-row">
+                <label for="capacity">Місткість</label>
+                <input type="number" id="capacity" name="capacity" min="0" value="{{ warehouse.capacity }}">
+            </div>
+
+            <div class="form-actions two-buttons">
+                <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+                <a href="{{ url_for('warehouses') }}" class="btn btn-secondary">Повернутись до складів</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

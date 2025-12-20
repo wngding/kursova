@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-container">
+    <h1 class="page-title">Редагувати постачальника №{{ supplier.id }}</h1>
+
+    <div class="form-card">
+        <form method="post">
+            <div class="form-row">
+                <label for="name">Назва *</label>
+                <input type="text" id="name" name="name" value="{{ supplier.name }}" required>
+            </div>
+
+            <div class="form-row">
+                <label for="contact_person">Контактна особа</label>
+                <input type="text" id="contact_person" name="contact_person" value="{{ supplier.contact_person }}">
+            </div>
+
+            <div class="form-row">
+                <label for="phone">Телефон</label>
+                <input type="text" id="phone" name="phone" value="{{ supplier.phone }}">
+            </div>
+
+            <div class="form-row">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ supplier.email }}">
+            </div>
+
+            <div class="form-row">
+                <label for="address">Адреса</label>
+                <input type="text" id="address" name="address" value="{{ supplier.address }}">
+            </div>
+
+            <div class="form-actions two-buttons">
+                <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+                <a href="{{ url_for('suppliers') }}" class="btn btn-secondary">Повернутись до постачальників</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

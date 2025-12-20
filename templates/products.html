@@ -1,6 +1,66 @@
 {% extends 'base.html' %}
 {% block content %}
 <h2 class="page-title centered">Каталог товарів</h2>
+<div class="filter-card">
+  <form method="get" action="{{ url_for('products') }}" class="filter-card__form">
+    <div class="filter-row">
+      <div class="filter-field filter-field--wide">
+        <label>Пошук</label>
+        <input type="text"
+               name="search"
+               placeholder="Назва, SKU або опис"
+               value="{{ search or '' }}">
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-field">
+        <label>Ціна від</label>
+        <input type="number" step="0.01" name="price_min" value="{{ price_min or '' }}">
+      </div>
+      <div class="filter-field">
+        <label>до</label>
+        <input type="number" step="0.01" name="price_max" value="{{ price_max or '' }}">
+      </div>
+
+      <div class="filter-field">
+        <label>Кількість від</label>
+        <input type="number" name="qty_min" value="{{ qty_min or '' }}">
+      </div>
+      <div class="filter-field">
+        <label>до</label>
+        <input type="number" name="qty_max" value="{{ qty_max or '' }}">
+      </div>
+    </div>
+    <div class="filter-row filter-row--bottom">
+      <div class="filter-field">
+        <label>Постачальник</label>
+        <select name="supplier_id">
+          <option value="">Всі постачальники</option>
+          {% for s in suppliers %}
+            <option value="{{ s.id }}" {% if supplier_id|int == s.id %}selected{% endif %}>
+              {{ s.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-field">
+        <label>Склад</label>
+        <select name="warehouse_id">
+          <option value="">Всі склади</option>
+          {% for w in warehouses %}
+            <option value="{{ w.id }}" {% if warehouse_id|int == w.id %}selected{% endif %}>
+              {{ w.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button type="submit" class="btn btn--primary">Фільтрувати</button>
+        <a href="{{ url_for('products') }}" class="btn btn--secondary">Скинути</a>
+      </div>
+    </div>
+  </form>
+</div>
 <div class="orders-cards-bg">
     <div class="orders-cards-list">
         {% for product in products %}
@@ -18,10 +78,44 @@
                     {% endif %}
                     <div class="order-product-price">Ціна: <span>{{ product.price }} грн</span></div>
                     <div class="order-product-qty">Залишок: <span>{{ product.quantity }}</span></div>
+                    {% if product.supplier %}
+                        <p>Постачальник: {{ product.supplier.name }}</p>
+                    {% endif %}
+                    {% if product.warehouse %}
+                        <p>Склад: {{ product.warehouse.name }}</p>
+                    {% endif %}
                 </div>
             </div>
-            <div class="order-card-bottom product-buttons-bottom">
-                <a href="{{ url_for('order_product', product_id=product.id) }}" class="btn btn--success btn--order-action">Замовити</a>
+            <div class="product-card-footer">
+                {% if current_user.is_authenticated and current_user.role in ['admin', 'manager'] %}
+                    <div class="product-card-footer__top">
+                        <a href="{{ url_for('order_product', product_id=product.id) }}"
+                        class="btn btn--success product-card-footer__main btn-sm">
+                            Замовити
+                        </a>
+                    </div>
+                    <div class="product-card-footer__bottom">
+                        <a href="{{ url_for('edit_product', product_id=product.id) }}"
+                        class="btn btn--primary product-card-footer__secondary btn-sm">
+                            Редагувати
+                        </a>
+                        <form action="{{ url_for('delete_product', product_id=product.id) }}"
+                            method="get"
+                            class="inline-form product-card-footer__secondary"
+                            onsubmit="return confirm('Видалити цей товар?');">
+                            <button type="submit" class="btn btn--danger">
+                                Видалити
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="product-card-footer__user">
+                        <a href="{{ url_for('order_product', product_id=product.id) }}"
+                        class="btn btn--success product-card-footer__main">
+                            Замовити
+                        </a>
+                    </div>
+                {% endif %}
             </div>
         </div>
         {% endfor %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Постачальники{% endblock %}
+{% block content %}
+
+<h2 class="page-title centered">Постачальники</h2>
+<div class="filter-card">
+  <form method="get" action="{{ url_for('suppliers') }}" class="filter-card__form">
+    <div class="filter-row">
+      <div class="filter-field filter-field--wide">
+        <label>Назва постачальника</label>
+        <input type="text"
+               name="name"
+               placeholder="Назва постачальника"
+               value="{{ name or '' }}">
+      </div>
+
+      <div class="filter-field">
+        <label>Контактна особа</label>
+        <input type="text"
+               name="contact"
+               placeholder="Контактна особа"
+               value="{{ contact or '' }}">
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-field">
+        <label>Телефон</label>
+        <input type="text"
+               name="phone"
+               placeholder="Телефон"
+               value="{{ phone or '' }}">
+      </div>
+
+      <div class="filter-field">
+        <label>Email</label>
+        <input type="text"
+               name="email"
+               placeholder="Email"
+               value="{{ email or '' }}">
+      </div>
+
+      <div class="filter-field filter-field--wide">
+        <label>Адреса</label>
+        <input type="text"
+               name="addr"
+               placeholder="Адреса"
+               value="{{ addr or '' }}">
+      </div>
+    </div>
+    <div class="filter-row filter-row--bottom">
+        <div class="filter-actions">
+            <button type="submit" class="btn btn--primary">Фільтрувати</button>
+            <a href="{{ url_for('suppliers') }}" class="btn btn--secondary">Скинути</a>
+            <a href="{{ url_for('add_supplier') }}" class="btn btn--success btn--filter-add">
+            Додати постачальника
+            </a>
+        </div>
+    </div>
+  </form>
+</div>
+<div class="table-wrapper">
+  <table class="table table-users">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Назва</th>
+        <th>Контактна особа</th>
+        <th>Телефон</th>
+        <th>Email</th>
+        <th>Адреса</th>
+        <th>Дії</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in suppliers %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.contact_person }}</td>
+        <td>{{ s.phone }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.address }}</td>
+        <td>
+          <a href="{{ url_for('edit_supplier', supplier_id=s.id) }}"
+             class="btn btn--primary btn-sm">
+            Редагувати
+          </a>
+
+          <form method="post"
+                action="{{ url_for('delete_supplier', supplier_id=s.id) }}"
+                class="inline-form"
+                style="display:inline-block;"
+                onsubmit="return confirm('Видалити цього постачальника?');">
+            <button type="submit" class="btn btn--danger btn-sm">
+              Видалити
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

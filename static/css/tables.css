@@ -1,0 +1,198 @@
+.filter-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 18px 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e5e7eb;
+}
+
+.filter-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+}
+
+.filter-row--bottom {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  flex: 1 1 160px;
+  font-size: 13px;
+}
+
+.filter-field--wide {
+  flex: 2 1 260px;
+}
+
+.filter-field label {
+  font-size: 13px;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.filter-field input,
+.filter-field select {
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+  background: #f9fafb;
+  min-width: 0;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+  background: #ffffff;
+}
+
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.table-wrapper {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px 16px 16px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e5e7eb;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 600px;
+}
+
+.table thead {
+  background: #eff6ff;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table th {
+  font-weight: 600;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.table-users th:nth-child(1),
+.table-users td:nth-child(1) {
+  width: 50px;
+}
+
+.table-users th:last-child,
+.table-users td:last-child {
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.badge-role {
+  background: #e5e7eb;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+.badge-role--admin {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.badge-role--manager {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.badge-role--user {
+  background: #ecfdf5;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.users-role-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.select-role {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: #f9fafb;
+}
+
+.select-role:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+}
+
+.table .inline-form {
+  margin-left: 4px;
+}
+
+@media (max-width: 768px) {
+  .filter-card {
+    padding: 12px 12px 10px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-actions {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .table {
+    min-width: 100%;
+  }
+
+  .table-wrapper {
+    padding: 10px;
+  }
+}

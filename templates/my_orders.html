@@ -2,6 +2,54 @@
 {% block title %}Мої замовлення{% endblock %}
 {% block content %}
 <h2 class="page-title centered">Мої замовлення</h2>
+<div class="filter-card">
+  <form method="get" action="{{ url_for('my_orders') }}" class="filter-card__form">
+    <div class="filter-row">
+      <div class="filter-field filter-field--wide">
+        <label>Пошук по товару</label>
+        <input type="text"
+               name="search"
+               placeholder="Назва товару..."
+               value="{{ search or '' }}">
+      </div>
+      <div class="filter-field">
+        <label>Статус</label>
+        <select name="status">
+          <option value="">Всі статуси</option>
+          {% for s in statuses %}
+            <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-field">
+        <label>Дата з</label>
+        <input type="date" name="date_from" value="{{ date_from or '' }}">
+      </div>
+      <div class="filter-field">
+        <label>по</label>
+        <input type="date" name="date_to" value="{{ date_to or '' }}">
+      </div>
+
+      <div class="filter-field">
+        <label>Сума від</label>
+        <input type="number" step="0.01" name="total_min" value="{{ total_min or '' }}">
+      </div>
+      <div class="filter-field">
+        <label>до</label>
+        <input type="number" step="0.01" name="total_max" value="{{ total_max or '' }}">
+      </div>
+    </div>
+    <div class="filter-row filter-row--bottom">
+      <div class="filter-actions">
+        <button type="submit" class="btn btn--primary">Фільтрувати</button>
+        <a href="{{ url_for('my_orders') }}" class="btn btn--secondary">Скинути</a>
+      </div>
+    </div>
+
+  </form>
+</div>
 <div class="orders-cards-bg">
   {% if orders %}
     <div class="orders-cards-list">
@@ -9,58 +57,111 @@
         <div class="order-card">
           <div class="order-card-main">
             <div class="order-product-img">
-              <img src="{{ url_for('static', filename=order.product.image_path[7:]) if order.product.image_path else url_for('static', filename='no_photo.png') }}"
-                   alt="Фото товару">
+              {% if order.product.image_path %}
+                <img src="{{ url_for('static', filename=order.product.image_path[7:]) }}"
+                     alt="Фото товару">
+              {% else %}
+                <span class="order-product-img__placeholder">Фото товару</span>
+              {% endif %}
             </div>
+
             <div class="order-card-info">
               <div class="order-product-title"><b>{{ order.product.name }}</b></div>
               <div class="order-product-sku">SKU: {{ order.product.sku }}</div>
+
               {% if order.product.description %}
                 <div class="order-product-desc">{{ order.product.description }}</div>
               {% endif %}
-              <div class="order-product-price">Ціна: <span>{{ order.product.price }} грн</span></div>
-              <div class="order-product-qty">Кількість: <span>{{ order.quantity }}</span></div>
-              {% if order.discount or order.product.discount %}
-                <div class="order-discount">Знижка: 
-                  <span>
-                    {{ order.discount if order.discount is not none else order.product.discount }}%
-                  </span>
-                </div>
-              {% endif %}
-              <div class="order-final-price">
-                Фінальна ціна:
-                <span>
-                {% if order.discount or order.product.discount %}
-                  {{ (order.product.price * order.quantity * (1 - ((order.discount if order.discount is not none else order.product.discount)/100)))|round(2) }}
-                {% else %}
-                  {{ (order.product.price * order.quantity)|round(2) }}
-                {% endif %} грн
-                </span>
+
+              <div class="order-product-price">
+                Ціна за 1 од.: <span>{{ order.product.price }} грн</span>
               </div>
+
+              <div class="order-product-qty">
+                Кількість: <span>{{ order.quantity }}</span>
+              </div>
+
+              <div class="order-final-price">
+                {% if order.discount %}
+                  Знижка: <span>{{ order.discount }}%</span><br>
+                  Фінальна ціна:
+                  <span>{{ (order.product.price * order.quantity * (1 - order.discount / 100))|round(2) }} грн</span>
+                {% else %}
+                  Фінальна ціна:
+                  <span>{{ (order.product.price * order.quantity)|round(2) }} грн</span>
+                {% endif %}
+              </div>
+
+              {% if order.product.supplier %}
+                <p>Постачальник: {{ order.product.supplier.name }}</p>
+              {% endif %}
+              {% if order.product.warehouse %}
+                <p>Склад: {{ order.product.warehouse.name }}</p>
+              {% endif %}
             </div>
           </div>
-            <div class="order-card-bottom">
-                <div class="order-status-row">
-                    Статус замовлення: <span class="order-status__state"> {{ order.status }} </span>
-                    {% if order.status == 'В обробці' %}
-                    <form method="POST" action="{{ url_for('cancel_order', order_id=order.id) }}" style="display:inline;">
-                        <button type="submit" class="btn btn--danger btn--order-action">Скасувати замовлення</button>
-                    </form>
-                    <form method="POST" action="{{ url_for('confirm_delivery', order_id=order.id) }}" style="display:inline;">
-                        <button type="submit" class="btn btn--success btn--order-action">Підтвердити доставку</button>
-                    </form>
-                    {% elif order.status in ['Доставлено', 'Скасовано'] %}
-                    <form method="POST" action="{{ url_for('delete_order', order_id=order.id) }}" style="display:inline;">
-                        <button type="submit" class="btn btn--delete btn--order-action">Видалити замовлення</button>
-                    </form>
-                    {% endif %}
-                </div>
+          <div class="order-card-bottom">
+            <div class="order-status-block">
+              <span class="order-status">
+                Статус замовлення:
+                {% if order.status == 'В обробці' %}
+                  <span class="order-status__state order-status__state--processing">{{ order.status }}</span>
+                {% elif order.status == 'Доставлено' %}
+                  <span class="order-status__state order-status__state--delivered">{{ order.status }}</span>
+                {% elif order.status == 'Скасовано' %}
+                  <span class="order-status__state order-status__state--canceled">{{ order.status }}</span>
+                {% else %}
+                  <span class="order-status__state">{{ order.status }}</span>
+                {% endif %}
+              </span>
+              <span class="order-date">
+                {% if order.order_date %}
+                  {{ order.order_date.strftime('%d.%m.%Y') }}
+                {% endif %}
+              </span>
             </div>
+
+            <div class="order-user-actions">
+              {% if order.status == 'В обробці' %}
+                <form method="post"
+                      action="{{ url_for('set_order_status', order_id=order.id, status='Доставлено') }}"
+                      class="inline-form">
+                  <button type="submit"
+                          class="btn btn--success btn--order-action"
+                          onclick="return confirm('Підтвердити отримання замовлення?');">
+                    Підтвердити
+                  </button>
+                </form>
+                <form method="post"
+                      action="{{ url_for('cancel_order', order_id=order.id) }}"
+                      class="inline-form">
+                  <button type="submit"
+                          class="btn btn--danger btn--order-action"
+                          onclick="return confirm('Ви впевнені, що хочете скасувати замовлення?');">
+                    Скасувати
+                  </button>
+                </form>
+
+              {% elif order.status in ['Доставлено', 'Скасовано'] %}
+                <form method="post"
+                      action="{{ url_for('delete_order', order_id=order.id) }}"
+                      class="inline-form">
+                  <button type="submit"
+                          class="btn btn--secondary btn--order-action"
+                          onclick="return confirm('Видалити це замовлення?');">
+                    Видалити
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
         </div>
       {% endfor %}
     </div>
   {% else %}
-    <div class="info-empty">Замовлень поки що немає.</div>
+    <div class="orders-cards-bg">
+      <div class="info-empty">У вас ще немає замовлень.</div>
+    </div>
   {% endif %}
 </div>
 {% endblock %}

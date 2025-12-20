@@ -1,0 +1,256 @@
+.orders-cards-bg {
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+.orders-cards-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.order-card {
+  background: linear-gradient(145deg, #eef2ff, #e0f2fe);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.order-card-main {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 10px 10px 8px;
+  display: flex;
+  gap: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.order-product-img {
+  flex: 0 0 90px;
+  max-width: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-product-img img,
+.product__img {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+}
+
+.order-product-img__placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #6b7280;
+  background: #f3f4f6;
+  border-radius: 10px;
+  border: 1px dashed #d1d5db;
+  width: 90px;
+  height: 70px;
+  text-align: center;
+}
+
+.order-card-info {
+  flex: 1 1 auto;
+  font-size: 13px;
+}
+
+.order-product-title {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.order-product-sku {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.order-product-desc {
+  font-size: 12px;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.order-product-price,
+.order-product-qty,
+.order-final-price {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.order-product-price span,
+.order-product-qty span,
+.order-final-price span {
+  font-weight: 600;
+}
+
+.order-card-bottom {
+  margin-top: 8px;
+  padding: 6px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.order-card-bottom--admin {
+  padding-top: 6px;
+}
+
+.order-status-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.order-status {
+  color: #4b5563;
+}
+
+.order-date {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.order-status__state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  margin-left: 4px;
+  border: 1px solid transparent;
+}
+
+.order-status__state--processing {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #fef3c7;
+}
+
+.order-status__state--delivered {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.order-status__state--canceled {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.order-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.btn--order-action,
+.btn.btn--order {
+  font-size: 13px;
+  padding: 5px 10px;
+}
+
+.order-admin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.order-admin-actions__top {
+  margin-bottom: 2px;
+}
+
+.order-admin-actions__btn-main {
+  width: 100%;
+  justify-content: center;
+}
+
+.order-admin-actions__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.order-admin-actions__btn-secondary {
+  flex: 1 1 auto;
+}
+
+.product-card-footer {
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-card-footer__top {
+  margin-bottom: 2px;
+}
+
+.product-card-footer__main {
+  width: 100%;
+  justify-content: center;
+}
+
+.product-card-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.product-card-footer__secondary {
+  flex: 1 1 auto;
+}
+
+.product-card-footer__user {
+  display: flex;
+  justify-content: center;
+}
+
+.order-user {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+@media (max-width: 1100px) {
+  .orders-cards-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .orders-cards-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .order-card-main {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-card-main {
+    flex-direction: column;
+  }
+
+  .order-product-img {
+    margin: 0 auto 4px;
+  }
+}

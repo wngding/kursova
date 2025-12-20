@@ -1,24 +1,75 @@
 {% extends 'base.html' %}
+{% block title %}Користувачі{% endblock %}
 {% block content %}
 <h2 class="page-title centered">Користувачі</h2>
-<div class="users-table-bg">
-  <table class="users-table">
+<div class="filter-card">
+  <form method="get" action="{{ url_for('users') }}" class="filter-card__form">
+    <div class="filter-row">
+      <div class="filter-field filter-field--wide">
+        <label>Пошук</label>
+        <input type="text"
+               name="search"
+               placeholder="Логін або email"
+               value="{{ search or '' }}">
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-field">
+        <label>Роль</label>
+        <select name="role">
+          <option value="">Всі ролі</option>
+          {% for r in roles %}
+            <option value="{{ r }}" {% if role == r %}selected{% endif %}>
+              {{ 'Адміністратор' if r == 'admin' else ('Менеджер' if r == 'manager' else 'Користувач') }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    <div class="filter-row filter-row--bottom">
+      <div class="filter-actions">
+        <button type="submit" class="btn btn--primary">Фільтрувати</button>
+        <a href="{{ url_for('users') }}" class="btn btn--secondary">Скинути</a>
+      </div>
+    </div>
+
+  </form>
+</div>
+<div class="table-wrapper">
+  <table class="table table-users">
     <thead>
       <tr>
         <th>ID</th>
         <th>Логін</th>
-        <th>E-mail</th>
+        <th>Email</th>
         <th>Роль</th>
+        <th>Дія</th>
       </tr>
     </thead>
     <tbody>
-      {% for user in users %}
+      {% for u in users %}
       <tr>
-        <td>{{ user.id }}</td>
-        <td>{{ user.username }}</td>
-        <td>{{ user.email }}</td>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
         <td>
-          <span class="role-label role-label--{{ 'admin' if user.role == 'admin' else 'user' }}">{{ user.role }}</span>
+          {% if u.role == 'admin' %}
+            <span class="badge badge-role badge-role--admin">Адміністратор</span>
+          {% elif u.role == 'manager' %}
+            <span class="badge badge-role badge-role--manager">Менеджер</span>
+          {% else %}
+            <span class="badge badge-role badge-role--user">Користувач</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('users') }}" class="inline-form users-role-form">
+            <input type="hidden" name="user_id" value="{{ u.id }}">
+            <select name="role" class="select-role">
+              <option value="admin"   {% if u.role == 'admin' %}selected{% endif %}>Адміністратор</option>
+              <option value="manager" {% if u.role == 'manager' %}selected{% endif %}>Менеджер</option>
+              <option value="user"    {% if u.role == 'user' %}selected{% endif %}>Користувач</option>
+            </select>
+            <button type="submit" class="btn btn--primary btn-sm">Зберегти</button>
+          </form>
         </td>
       </tr>
       {% endfor %}
